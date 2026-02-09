@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="Advanced Multimedia Player with offline support">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%23667eea' width='180' height='180'/><text x='90' y='90' font-size='100' fill='white' text-anchor='middle' dy='.3em' font-family='Arial'>♪</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23667eea' width='100' height='100'/><text x='50' y='50' font-size='60' fill='white' text-anchor='middle' dy='.3em' font-family='Arial'>♪</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/c4254e24a8.js" crossorigin='anonymous'></script>
+    <title>Advanced Multimedia Player</title>
+</head>
+<body>
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+    
+    <div class="container">
+        <!-- Main Multimedia Player -->
+        <div class="player-wrapper">
+            <!-- Header -->
+            <div class="header">
+                <h1>Multimedia Player</h1>
+                <div class="location-info" id="locationInfo">
+                    <span id="locationStatus">Loading location...</span>
+                </div>
+            </div>
+
+            <!-- Audio Player Section -->
+            <section class="player-section">
+                <h2><i class="fa-solid fa-music"></i> Audio Player</h2>
+                
+                <!-- File Input -->
+                <div class="file-input-group">
+                    <label for="audioFile">Select Audio File:</label>
+                    <input type="file" id="audioFile" accept="audio/*" class="file-input">
+                    <button id="saveName">Safe file</button>
+                    <span id="audioFileName" class="file-name">No file selected</span>
+                </div>
+
+                <!-- Audio Player -->
+                <div class="audio-player">
+                    <audio id="audioPlayer" controls>
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+                <!-- Custom Controls -->
+                <div class="custom-controls">
+                    <button id="playBtn" class="control-btn" title="Play">
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                    <button id="pauseBtn" class="control-btn" title="Pause">
+                        <i class="fa-solid fa-pause"></i>
+                    </button>
+                    <button id="stopBtn" class="control-btn" title="Stop">
+                        <i class="fa-solid fa-stop"></i>
+                    </button>
+                    <div class="volume-control">
+                        <label for="volumeSlider"><i class="fa-solid fa-volume-high"></i></label>
+                        <input type="range" id="volumeSlider" min="0" max="100" value="70" class="volume-slider">
+                        <span id="volumeLabel">70%</span>
+                    </div>
+                </div>
+
+                <!-- Time Display -->
+                <div class="time-display">
+                    <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+                </div>
+
+                <!-- Drag and Drop Zone -->
+                <div class="drop-zone" id="dropZone">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <p>Drag and drop audio file here</p>
+                </div>
+            </section>
+
+            <!-- Video Player Section -->
+            <section class="player-section">
+                <h2><i class="fa-solid fa-video"></i> Video Player</h2>
+                
+                <!-- File Input for Video -->
+                <div class="file-input-group">
+                    <label for="videoFile">Select Video File:</label>
+                    <input type="file" id="videoFile" accept="video/*" class="file-input">
+                    <span id="videoFileName" class="file-name">No file selected</span>
+                </div>
+
+                <!-- Video Player -->
+                <div class="video-player">
+                    <video id="videoPlayer" controls width="100%" height="400">
+                        <source src="" type="video/mp4">
+                        Your browser does not support the video element.
+                    </video>
+                </div>
+            </section>
+
+            <!-- Preferences Display -->
+            <section class="player-section">
+                <h2><i class="fa-solid fa-floppy-disk"></i> Saved Preferences</h2>
+                <div class="preferences-display">
+                    <div class="preference-item">
+                        <span class="preference-label">Last Selected Song:</span>
+                        <span class="preference-value" id="prefSongName">-</span>
+                    </div>
+                    <div class="preference-item">
+                        <span class="preference-label">Volume Level:</span>
+                        <span class="preference-value" id="prefVolume">-</span>
+                    </div>
+                    <div class="preference-item">
+                        <span class="preference-label">Preferences Status:</span>
+                        <span class="preference-value" id="prefStatus">Not saved</span>
+                    </div>
+                    <button id="clearPrefsBtn" class="control-btn" title="Clear all saved preferences">
+                        <i class="fa-solid fa-trash"></i> Clear Preferences
+                    </button>
+                </div>
+            </section>
+
+            <!-- Debug Console -->
+            <section class="player-section">
+                <h2><i class="fa-solid fa-terminal"></i> Debug Console</h2>
+                <div class="debug-console" id="debugConsole">
+                    <div class="debug-message info">App initialized successfully</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
